@@ -144,7 +144,7 @@
           <div class="column is-four-fifths">
             <h2 class="title is-3">Abstract</h2>
             <div class="content has-text-justified">
-              <p>The malicious use of generative artificial intelligence to create highly realistic deepfake videos raises serious ethical concerns and poses substantial challenges to AI safety. However, existing deepfake video benchmarks provide limited coverage of recent synthesis methods and generally lack reliable fine-grained textual annotations. Meanwhile, conventional detectors and multimodal large language models (MLLMs), whether operating as a single model or relying on a single analytical perspective, often fail to capture subtle forgery artifacts, limiting their generalization to emerging AI-generated methods. To address these limitations, we introduce FaceVid-Forensics-100K, a large-scale deepfake video dataset comprising 100,000 videos and spanning 33 synthesis methods across face swapping, face reenactment, and entire-face synthesis, including recent generators such as Seedance 2.0. The dataset provides fine-grained textual annotations of visual observations and verdict-consistent forensic explanations, automatically synthesized through a multi-model aggregation and conflict-resolution pipeline powered by advanced MLLMs. Building on this benchmark, we propose a multi-agent forensic reasoning framework that employs four specialized domain-expert agents to independently analyze forgery cues from four perspectives: texture, lighting, motion, and physics. A judge agent then reconciles their reports to produce a final prediction together with an explanation. Extensive evaluations on out-of-domain test sets show that, despite being composed entirely of small open-source MLLMs, our framework outperforms all methods including closed-source GPT and Gemini models and ranks first across all reported metrics on this benchmark.</p>
+              <p>The malicious use of generative artificial intelligence to create highly realistic deepfake videos raises serious ethical concerns and poses substantial challenges to AI safety. However, existing deepfake video benchmarks provide limited coverage of recent synthesis methods and generally lack reliable fine-grained textual annotations. Meanwhile, conventional detectors and multimodal large language models (MLLMs), whether operating as a single model or relying on a single analytical perspective, often fail to capture subtle forgery artifacts, limiting their generalization to emerging AI-generated methods. To address these limitations, we introduce FaceVid-Forensics-100K, a large-scale deepfake video dataset comprising 100,000 videos and spanning 33 synthesis methods across face swapping, face reenactment, and entire-face synthesis, including recent generators such as Seedance 2.0. The dataset provides fine-grained textual annotations of visual observations and verdict-consistent forensic explanations, automatically synthesized through a multi-model aggregation and conflict-resolution pipeline powered by advanced MLLMs. Building on this benchmark, we propose a multi-agent forensic reasoning framework that employs four specialized domain-expert agents to independently analyze forgery cues from four perspectives: texture, lighting, motion, and physics. A judge agent then reconciles their reports to produce a final prediction together with an explanation. Extensive out-of-domain evaluations show that, despite being composed entirely of small open-source MLLMs, our framework outperforms all methods, including closed-source GPT and Gemini models, across all reported metrics on this benchmark.</p>
             </div>
           </div>
         </div>
@@ -219,14 +219,14 @@
         <p class="section-lead">The full system ranks first across all reported metrics on the OOD test set.</p>
 
         <div class="columns is-centered metric-row">
-          <div class="column is-one-quarter"><div class="metric-card"><span>Accuracy</span><strong>69.87</strong></div></div>
+          <div class="column is-one-quarter"><div class="metric-card"><span>Balanced Accuracy</span><strong>69.87</strong></div></div>
           <div class="column is-one-quarter"><div class="metric-card"><span>Recall</span><strong>81.82</strong></div></div>
           <div class="column is-one-quarter"><div class="metric-card"><span>F1 score</span><strong>53.28</strong></div></div>
         </div>
 
         <div class="table-container result-table-wrap">
           <table class="table is-fullwidth is-hoverable result-table">
-            <thead><tr><th>Method</th><th class="has-text-right">Accuracy</th><th class="has-text-right">Recall</th><th class="has-text-right">F1</th></tr></thead>
+            <thead><tr><th>Method</th><th class="has-text-right">Balanced Accuracy</th><th class="has-text-right">Recall</th><th class="has-text-right">F1</th></tr></thead>
             <tbody>
               <tr class="group-row"><td colspan="4">Small vision models</td></tr>
               <tr><td>DFGaze (TIFS&rsquo;24)</td><td class="has-text-right">56.67</td><td class="has-text-right">17.92</td><td class="has-text-right">27.24</td></tr>
