@@ -7,9 +7,9 @@ from typing import Any, Dict, List
 from PIL import Image
 
 
-REPO_DIR = Path(__file__).resolve().parents[2]
+REPO_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_ROOT_DIR = REPO_DIR / 'data' / 'FaceVid-Forensics'
-DEFAULT_MANIFEST = DEFAULT_ROOT_DIR / 'manifests' / 'train.json'
+DEFAULT_MANIFEST = DEFAULT_ROOT_DIR / 'splits' / 'train.json'
 VIDEO_SUFFIXES = {'.mp4', '.avi', '.mov', '.mkv', '.webm'}
 
 

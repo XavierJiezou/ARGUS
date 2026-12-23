@@ -116,12 +116,24 @@ def joined_reports(
     authority: Path,
     reports: Mapping[str, Path],
 ) -> Iterator[tuple[Dict[str, Any], Dict[str, str]]]:
-    paths = [authority, *[reports[role] for role in ROLES]]
+    # The released explanations and split manifest use different row orders.
+    # Reports share manifest order, so only index the labels by video path.
+    labels: Dict[str, Dict[str, Any]] = {}
+    for row in iter_records(authority):
+        key = required(row.get("video_path"), "video_path")
+        if key in labels:
+            raise ValueError(f"Duplicate video_path in {authority}: {key}")
+        labels[key] = row
+
+    paths = [reports[role] for role in ROLES]
     for index, rows in enumerate(strict_zip_records(*paths)):
-        authority_row = rows[0]
+        key = required(rows[0].get("video_path"), "video_path")
+        if key not in labels:
+            raise ValueError(f"Duplicate report or missing label for {key} in {authority}")
+        authority_row = labels.pop(key)
         expected_label = binary_label(authority_row.get("label"))
         observations: Dict[str, str] = {}
-        for role, report_row in zip(ROLES, rows[1:]):
+        for role, report_row in zip(ROLES, rows):
             report_label = str(report_row.get("label", "")).strip()
             if report_label and binary_label(report_label) != expected_label:
                 raise ValueError(
@@ -133,6 +145,10 @@ def joined_reports(
                 f"{role} report for {authority_row.get('video_path')}",
             )
         yield authority_row, observations
+    if labels:
+        raise ValueError(
+            f"Missing reports for {len(labels)} videos, including {next(iter(labels))}"
+        )
 
 
 def judge_sft_row(

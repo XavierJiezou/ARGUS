@@ -28,7 +28,7 @@ from PIL import Image
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DATASET_ROOT = REPO_ROOT / "data" / "FaceVid-Forensics-100K"
+DEFAULT_DATASET_ROOT = REPO_ROOT / "data" / "FaceVid-Forensics"
 DEFAULT_OUTPUT_ROOT = REPO_ROOT / "outputs"
 
 ROLES = ("texture", "lighting", "motion", "physics")

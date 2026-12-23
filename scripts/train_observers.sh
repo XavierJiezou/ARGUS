@@ -15,9 +15,9 @@
 set -euo pipefail
 
 MODEL="${MODEL:-checkpoints/Qwen2.5-VL-7B-Instruct}"
-DATASET_ROOT="${DATASET_ROOT:-data/FaceVid-Forensics-100K}"
-OBSERVATIONS="${OBSERVATIONS:-${DATASET_ROOT}/perception/aggregated/train.jsonl}"
-MANIFEST="${MANIFEST:-${DATASET_ROOT}/manifests/train.json}"
+DATASET_ROOT="${DATASET_ROOT:-data/FaceVid-Forensics}"
+OBSERVATIONS="${OBSERVATIONS:-${DATASET_ROOT}/text_label/observation/aggregated/train.json}"
+MANIFEST="${MANIFEST:-${DATASET_ROOT}/splits/train.json}"
 DERIVED_DIR="${DERIVED_DIR:-data/derived}"
 GPUS="${GPUS:-0,1,2,3}"
 ROLES="${ROLES:-texture lighting motion physics}"
